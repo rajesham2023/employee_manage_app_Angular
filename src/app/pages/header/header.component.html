@@ -1,0 +1,73 @@
+<div class="wrapper">
+  <!-- Sidebar -->
+  <div class="sidebar" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header">
+      <h3 *ngIf="!isSidebarCollapsed">Admin Panel</h3>
+      <button class="toggle-btn" (click)="toggleSidebar()">
+        <i class="fas" [ngClass]="isSidebarCollapsed ? 'fa-bars' : 'fa-times'"></i>
+      </button>
+    </div>
+
+    @if(loggedempdata.role=="HR")
+    {
+
+    <ul class="nav flex-column mt-4">
+      <li class="nav-item mb-2">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span *ngIf="!isSidebarCollapsed">Dashboard</span>
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/new-employee/0" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-users"></i>
+          <span *ngIf="!isSidebarCollapsed">Create Employee</span>
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/employees" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-users"></i>
+          <span *ngIf="!isSidebarCollapsed">Employees List</span>
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/department" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-building"></i>
+          <span *ngIf="!isSidebarCollapsed">Departments</span>
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/designation" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-calendar-check"></i>
+          <span *ngIf="!isSidebarCollapsed">Designation</span>
+        </a>
+      </li>
+     </ul>
+      }
+ 
+      <ul class="nav flex-column mt-4">
+      <li class="nav-item mb-2 mt-auto logout-item">
+        <a (click)="onlogoff()" routerLink="/login" class="nav-link logout-link">
+          <i class="fas fa-sign-out-alt"></i>
+          <span *ngIf="!isSidebarCollapsed">Logout</span>
+        </a>
+      </li>
+    </ul>
+  
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content" [class.expanded]="isSidebarCollapsed">
+    <div class="topbar shadow-sm">
+      <h2 class="m-0">Employee Management System</h2>
+    </div>
+
+    <div class="content-area p-4">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

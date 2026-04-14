@@ -1,0 +1,36 @@
+<div class="login-container">
+  <div class="background-shape shape1"></div>
+  <div class="background-shape shape2"></div>
+
+  <div class="login-card">
+    <div class="left-panel">
+      <h1>Welcome Back</h1>
+      <p>
+        Sign in to access your Employee Management Dashboard and manage
+        everything in one place.
+      </p>
+    </div>
+
+    <div class="right-panel">
+      <h2>Login</h2>
+
+      <form>
+        <div class="input-group">
+          <input type="email" [(ngModel)]="loginobj.Email" name="Email" placeholder="Username" required />
+          <span>👤</span>
+        </div>
+
+        <div class="input-group">
+          <input type="password" [(ngModel)]="loginobj.ContactNo" name="ContactNo" placeholder="ContactNo" required />
+          <span>🔒</span>
+        </div>
+
+        <button type="button" (click)="onLogin()">Sign In</button>
+      </form>
+
+      <!-- <p class="footer-text">
+        Forgot Password? <a href="#">Reset Here</a>
+      </p> -->
+    </div>
+  </div>
+</div>

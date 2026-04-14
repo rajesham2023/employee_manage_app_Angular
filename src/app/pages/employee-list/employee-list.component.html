@@ -1,0 +1,45 @@
+<div class="container mt-4">
+
+  <div class="card shadow p-4 mb-4">
+
+
+    <div class="card shadow p-4">
+    <h3>Designation List</h3>
+
+    <table class="table table-bordered table-striped mt-3">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Designation</th>
+          <th>Role</th>
+          <th width="150">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of employeelist">
+          <td>{{ item.employeeId }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ getDesignationtName(item.designationId) }}</td>
+          <td>{{ item.role }}</td>
+          <td>
+            <button [routerLink]="['/new-employee/'+item.employeeId]"
+              class="btn btn-warning btn-sm me-2"
+              (click)="editemployee()">
+              Edit
+            </button>
+
+            <button 
+              class="btn btn-danger btn-sm"
+              (click)="deleteemployee()">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

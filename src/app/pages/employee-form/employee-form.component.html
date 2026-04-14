@@ -1,0 +1,112 @@
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Employee Form</h4>
+    </div>
+    <div class="card-body">
+      <!-- <form> -->
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Name</label>
+            <input type="text" [(ngModel)]="employeeobj.name" class="form-control" maxlength="100" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Contact No</label>
+            <input type="text" [(ngModel)]="employeeobj.contactNo" class="form-control" maxlength="10" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Alternate Contact No</label>
+            <input type="text" [(ngModel)]="employeeobj.altContactNo" class="form-control" maxlength="50" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" [(ngModel)]="employeeobj.email" class="form-control" maxlength="50" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Address</label>
+          <textarea  [(ngModel)]="employeeobj.address" class="form-control" rows="3" maxlength="2000" required></textarea>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">City</label>
+            <input type="text" [(ngModel)]="employeeobj.city" class="form-control" maxlength="50" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">State</label>
+            <input type="text" [(ngModel)]="employeeobj.state" class="form-control" maxlength="50" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Pin Code</label>
+            <input type="text" [(ngModel)]="employeeobj.pinCode" class="form-control" maxlength="10" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <!-- <div class="col-md-6">
+            <label class="form-label">Designation ID</label>
+            <input type="number" class="form-control" required>
+          </div> -->
+          <div class="col-md-6">
+            <label class="form-label">Designation </label>
+    <select
+      class="form-select"
+      [(ngModel)]="employeeobj.designationId">
+
+      <option [value]="0">Select Designation</option>
+
+      <option
+        *ngFor="let desg of designationlist"
+        [value]="desg.designationId">
+        {{ desg.name }}
+      </option>
+    </select>
+  </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Role</label>            
+            <select
+      class="form-select"
+      [(ngModel)]="employeeobj.role" name="role">
+      <option value="">Select Role</option>
+      <option value="HR">HR</option>
+      <option value="Employee">Employee</option>
+
+    </select>
+
+          </div>
+        </div>
+
+        
+  <div class="d-flex justify-content-end gap-2">
+        @if(employeeobj.employeeId==0)
+        {
+        
+          <button type="button" class="btn btn-secondary" (click)="resetemp()">
+          <i class="fa-solid fa-rotate-right me-1"></i>  Reset
+          </button>
+
+            <button type="button" class="btn btn-primary" (click)="saveemp()">
+            <i class="fa-solid fa-floppy-disk me-1"></i> Save Employee
+          </button>
+        }
+        @else
+        {
+              <button type="button" class="btn btn-primary" (click)="updateemp(employeeobj)">
+            <i class="fa-solid fa-floppy-disk me-1"></i> Update Employee
+        </button>
+        }
+        
+        </div>
+
+      <!-- </form> -->
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div *ngIf="dashboard">
+  <h2>Dashboard</h2>
+
+  <div class="card">
+    <h5 style="background-color: aqua;">Department</h5>
+    <h3 style="color: green;background-color: white;"> {{ dashboard.departmentCount }}</h3>
+  </div>
+
+  <div class="card">
+    <h5 style="background-color: aqua;">Designation</h5>
+    <h3 style="color: green; background-color: white;">{{ dashboard.designationCount }}</h3>
+  </div>
+
+  <div class="card">
+    <h5 style="background-color: aqua;">Employees </h5>
+    <h3 style="color: green; background-color: white;">{{ dashboard.employeeCount }}</h3>
+  </div>
+</div>
